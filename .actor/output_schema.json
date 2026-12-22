@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Security Posture Audit Results",
+  "description": "HTTP, TLS, cookie, CORS, and RFC 9116 security.txt posture audit results stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Audit Overview",
+      "description": "Tabular summary of audited URLs, A-F grades, 0-100 scores, and HTTP status codes.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "resultsJson": {
+      "type": "string",
+      "title": "Full Audit Reports (JSON)",
+      "description": "Complete JSON audit records including TLS metadata, severity counts, and remediation findings.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json"
+    }
+  }
+}

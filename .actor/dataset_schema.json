@@ -1,0 +1,40 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "inputUrl": { "type": "string", "description": "Input URL or domain requested for audit." },
+      "finalUrl": { "type": ["string", "null"], "description": "Resolved URL after redirects." },
+      "statusCode": { "type": ["integer", "null"], "description": "Final HTTP status code." },
+      "auditedAt": { "type": ["string", "null"], "description": "UTC ISO-8601 audit timestamp." },
+      "score": { "type": ["integer", "null"], "description": "Security posture score (0-100)." },
+      "grade": { "type": ["string", "null"], "description": "Letter grade (A-F)." },
+      "securityTxtPresent": { "type": ["boolean", "null"], "description": "Whether /.well-known/security.txt returned HTTP 200." },
+      "tls": { "type": ["object", "null"], "description": "TLS protocol, cipher, issuer, expiry timestamp, and days_until_expiry." },
+      "summary": { "type": ["object", "null"], "description": "Finding counts grouped by severity (high, medium, low)." },
+      "findings": { "type": "array", "description": "Detected security posture findings with remediation guidance." },
+      "error": { "type": ["string", "null"], "description": "Error details if target failed validation or connection (unbilled)." }
+    },
+    "required": ["inputUrl"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["finalUrl", "grade", "score", "statusCode", "securityTxtPresent", "auditedAt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "finalUrl": { "label": "Final URL", "format": "link" },
+          "grade": { "label": "Grade" },
+          "score": { "label": "Score (0-100)", "format": "number" },
+          "statusCode": { "label": "HTTP Status", "format": "number" },
+          "securityTxtPresent": { "label": "security.txt" },
+          "auditedAt": { "label": "Audited At (UTC)" }
+        }
+      }
+    }
+  }
+}
