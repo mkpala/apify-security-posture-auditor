@@ -1,0 +1,46 @@
+{
+  "title": "Security Posture Auditor Input",
+  "description": "Provide one or more public domains or HTTP(S) URLs to audit for TLS, security headers, cookie flags, CORS, and RFC 9116 security.txt.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target Domains or URLs",
+      "type": "array",
+      "description": "List of public domains or full URLs (e.g., https://example.com).",
+      "editor": "stringList",
+      "prefill": ["https://example.com"]
+    },
+    "checkSecurityTxt": {
+      "title": "Check /.well-known/security.txt",
+      "type": "boolean",
+      "description": "Check whether the domain publishes an RFC 9116 vulnerability disclosure policy.",
+      "default": true
+    },
+    "timeoutSeconds": {
+      "title": "Request Timeout (seconds)",
+      "type": "integer",
+      "description": "Per-host HTTP and TLS socket timeout.",
+      "default": 10,
+      "minimum": 3,
+      "maximum": 30
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of domains audited in parallel.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "maxUrls": {
+      "title": "Max URLs per Run",
+      "type": "integer",
+      "description": "Safety cap on the number of targets processed in a single run.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1000
+    }
+  },
+  "required": ["urls"]
+}
